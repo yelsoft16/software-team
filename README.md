@@ -151,6 +151,8 @@ Gündelik sohbette otomatik delege: ön kapı sınıflandırması, S/M/L/XL boyu
 
 Skill tetik eşikleri `evals/` altında makinece doğrulanır (pozitif + near-miss negatif vakalar, imza değişmeziyle); dispatch kuralları INPUT GAP protokolünü ve taze Redispatch kuralını taşır.
 
+`researcher` sözleşmesi her önemli iddiaya güven derecesi ekler (**A** = doğrudan kaynak okuması, **B** = ikincil kaynak).
+
 ## Hafıza bakımı
 
 Plugin hafıza bakımını da takip eder: oturumun **ilk turunda** orkestratörün
