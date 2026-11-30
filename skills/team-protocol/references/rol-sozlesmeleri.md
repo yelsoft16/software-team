@@ -76,6 +76,7 @@ biçimine uymuyorsa reddedilir.
 - **Kanıt standardı:** her önemli iddia dörtlü taşır — (1) iddia, düz dille;
   (2) kalıcı kaynak (permalink veya doküman URL); (3) ilgili sembol / dosya /
   belgelenmiş davranış; (4) kanıtı iddiaya bağlayan kısa açıklama.
+- Her önemli iddiaya güven derecesi eklenir: **A** = doğrudan kaynak okuması, **B** = ikincil kaynak; ikincil ya da daha zayıf dayanakta iddia "çıkarım" işaretli kalır.
 - Yanıt sonuç özetiyle başlar (arama anlatısıyla değil); her kaynağın bağlantısı
   iddianın yanında; sonunda kalan belirsizlik ya da "takip gerekmiyor".
 

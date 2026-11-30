@@ -76,6 +76,16 @@ def test_rol_sozlesmeleri_nine_five_block_contracts():
         assert sum(1 for line in lines if line.strip() == block) == 9
 
 
+def test_rol_sozlesmeleri_researcher_confidence_label():
+    """Araştırmacı raporlarında her önemli iddia güven derecesi (A/B) taşır."""
+    ref = PLUGIN_DIR / "skills" / "team-protocol" / "references" / "rol-sozlesmeleri.md"
+    assert ref.is_file()
+    text = ref.read_text(encoding="utf-8")
+    section = text.split("## researcher", 1)[1].split("\n## ", 1)[0]
+    for needle in ["doğrudan kaynak okuması", "ikincil kaynak"]:
+        assert needle in section
+
+
 def test_skill_description_fits_catalogue_limit():
     text = SKILL.read_text(encoding="utf-8")
     frontmatter = text.split("---", 2)[1]
