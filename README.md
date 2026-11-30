@@ -155,6 +155,8 @@ Skill tetik eşikleri `evals/` altında makinece doğrulanır (pozitif + near-mi
 
 Doğrulama bağımsızlığı kuralı test/spec gevşetmeyi yasaklar (çelişki raporlanır, spec düzeltmesi ayrı iş); kurallar tek kaynakta yaşar — kopyalama, bağla.
 
+`consultant` sözleşmesi büyük karar öncesi tez-inceleme dörtlüsünü zorunlu kılar (karşı-sav, pre-mortem, konsensüs farkı, tezi bozan riskler — TradingAgents thesis-review kalıbından uyarlanmıştır).
+
 ## Hafıza bakımı
 
 Plugin hafıza bakımını da takip eder: oturumun **ilk turunda** orkestratörün
