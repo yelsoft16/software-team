@@ -68,3 +68,15 @@ def test_register_hook_is_noop_placeholder():
     hook_name, hook = ctx.register_hook.call_args.args
     assert hook_name == "pre_llm_call"
     assert hook() is None
+
+
+def test_readme_dev_notes():
+    """README geliştirme notlarını taşımalı (iğne cümleleri tek satırda
+    kesintisiz yazılır)."""
+    text = (PLUGIN_DIR / "README.md").read_text(encoding="utf-8")
+    for needle in [
+        "Geliştirme notları",
+        "İğne tuzağı",
+        "spec-işsiz yayına çıkılmaz",
+    ]:
+        assert needle in text

@@ -187,3 +187,17 @@ uv run --with pytest --with pytest-mock python -m pytest tests/ -q
 
 Testler yeni Python bağımlılığı istemez; yalnızca dev ortamında pytest ve
 pytest-mock kullanılır (testler `mocker` fixture'ına dayanır).
+
+### Geliştirme notları
+
+1. **İğne tuzağı:** iğne dizesi tek fiziksel satırda kesintisiz geçmeli;
+   markdown satır sarması literal aramayı kırar.
+2. İğneyi dosya genelinde değil hedef kesitte ara (bölüm-scope) — dosya
+   geneli arama tautoloji doğurur (aynı dize başka bölümde varsa test
+   hiçbir zaman düşmez).
+3. Brief/raporlarda dosya:satır işareti verilmeden önce gerçek dosyadan
+   doğrulanır (yaklaşık aralıklar inceleme maliyeti çıkarır).
+4. Çok adımlı otomasyon betiklerinde her adım sonucu assert'le gate'lenir;
+   failed patch = ABORT (yazım yapılmadan dur).
+5. Reçeteli spec/iğne değişiklikleri ayrı iş/kendi commit'iyle yapılır ve
+   release'den ÖNCE kapanır — spec-işsiz yayına çıkılmaz.

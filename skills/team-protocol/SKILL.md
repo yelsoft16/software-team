@@ -37,6 +37,10 @@ geçerlidir, `enabled: false` olanlar ne rotada ne çizelgede vardır):
 - `delegate_task` ile dağıt; görev başına **option** olarak çalıştırmak
   istediğin rolün adını seç. Model, reasoning ve provider seçimi rotadadır —
   sen yalnızca rolü seçersin.
+- `option` alanı her görev zarfının İÇİNE yazılır:
+  `delegate_task(tasks=[{goal, context, option: "rol"}])`. Üst seviyede
+  `option` yazılırsa sessizce yok sayılır ve çocuk varsayılan rotada koşar;
+  rota gerçekten uygulandı mı child raporundaki `route` satırıyla doğrula.
 - **Taze child context'ini sen kurarsın.** Child senin oturum geçmişini
   görmez; senin gördüğün hiçbir şeyi görmediğini asla varsayma. Görevi,
   ilgili dosya yollarını, plan/spec parçalarını, hata log'unu, kanıt

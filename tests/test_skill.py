@@ -281,3 +281,15 @@ def test_rol_sozlesmeleri_consultant_thesis_review():
     for needle in needles:
         assert needle in section
     assert any(all(n in line for n in needles) for line in section.splitlines())
+
+
+def test_skill_dispatch_option_envelope():
+    """"option" zarf kuralı tam olarak 'Dağıtım kuralları' bölümünün içinde
+    durmalı (iğne cümleleri tek satırda kesintisiz yazılır)."""
+    text = SKILL.read_text(encoding="utf-8")
+    section = text.split("## Dağıtım kuralları (dispatch)", 1)[1].split("\n## ", 1)[0]
+    for needle in [
+        "tasks=[{goal, context, option",
+        "rota gerçekten uygulandı mı",
+    ]:
+        assert needle in section
