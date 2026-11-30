@@ -3,8 +3,11 @@
 İnceleme ONAY/RET çıktılarının ve tıkanma raporunun standart biçimleri bu
 dosyadadır. Şablonlar SKILL.md'deki ONAY/RET karar sözlüğüyle ve "Fix Loop
 kuralları"yla uyumludur: en fazla 2 revizyon turu, karar tek satırda ve
-gerekçelidir. agency-agents handoff-templates.md'den (MIT) bu protokole
-uyarlanmıştır — alanlar bu protokolün kurallarına göre yeniden yazılmıştır.
+gerekçelidir. Rol sözleşmesi (`references/rol-sozlesmeleri.md`) farklı bir karar
+sözlüğü zorunlu kılıyorsa (ör. ONAYLA / DEĞİŞİKLİK İSTE) rol sözleşmesi kazanır;
+ONAY/RET yalnız varsayılan sözlüktür. agency-agents handoff-templates.md'den (MIT)
+bu protokole uyarlanmıştır — alanlar bu protokolün kurallarına göre yeniden
+yazılmıştır.
 
 ## 1. İnceleme ONAY şablonu
 
@@ -47,13 +50,13 @@ Bulgular:
    Değiştirilecek dosya(lar): [tam yollar]
 
 Kabul ölçütleri durumu:
-- [madde] — geçti / failed
-- [madde] — geçti / failed
+- [madde] — geçti / kaldı
+- [madde] — geçti / kaldı
 
 Revizyon talimatı:
 "Yalnız listelenen bulguları düzelt; yeni özellik, refaktör veya kapsam
 genişletme YAPMA. Tümü düzeltildiğinde yeniden incelemeye gönder."
-"Bu [N]/2 revizyon turudur."
+"Bu [N]/2 revizyon turudur." ([N] = bu düzeltme turunun numarasıdır)
 ```
 
 Her bulgu BLOK halinde yukarıdaki yedi alanın tamamıyla yazılır; alanlardan

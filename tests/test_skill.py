@@ -154,10 +154,11 @@ def test_handoff_templates_verdict_shapes():
     ONAY/RET decision lines, the RET finding block fields, the fixed revision
     instruction, and the stall report's root-cause + decision-options blocks."""
     assert HANDOFF.is_file()
-    text = HANDOFF.read_text(encoding="utf-8") if HANDOFF.is_file() else ""
+    text = HANDOFF.read_text(encoding="utf-8")
     for needle in [
         "Karar: ONAY",
         "Karar: RET",
+        "rol sözleşmesi kazanır",
         "Düzeltme talimatı",
         "Değiştirilecek",
         "Yalnız listelenen",
@@ -169,4 +170,7 @@ def test_handoff_templates_verdict_shapes():
 
 def test_skill_links_handoff_templates():
     text = SKILL.read_text(encoding="utf-8")
-    assert "handoff-sablonlari" in text
+    section = text.split("## Fix Loop kuralları", 1)[1].split(
+        "## Hafıza döngüsü", 1
+    )[0]
+    assert "handoff-sablonlari" in section
