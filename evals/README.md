@@ -9,7 +9,8 @@ zamanına kod eklemez.
 1. **Tetik & routing** (her skill altında `trigger-cases.json`): pozitif +
    near-miss negatif vakalar, imza kelime ayrımıyla; ön kapı sınıflandırmasının
    (SOHBET/ARAMA/GÖREV/BELİRSİZ) hangi mesajları takım iş akışına yönlendirdiği
-   vakalarla sabitlenir.
+   vakalarla sabitlenir. İmza eşleşmesi gövde-alt-dizesiyle yapılır (Türkçe ekli
+   çekimler dahil); negatif vakalar imza gövdesinin hiçbir çekimini barındıramaz.
 2. **Davranışsal** (her skill altında `evals.json`): `expectations[]` listeleri;
    bu katman token harcar, isteğe bağlı insan/LLM denetimi içindir — bizde
    yalnız şeması test edilir.

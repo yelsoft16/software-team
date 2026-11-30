@@ -59,9 +59,9 @@
     },
     {
       "id": "tp-10",
-      "prompt": "bugün hava nasıl",
+      "prompt": "bunu daha iyi bir yöntemle yapamaz mıyız acaba?",
       "should_trigger": false,
-      "assert": "Alakasız: takım iş akışı tetiklenmez, soru olduğu gibi yanıtlanır."
+      "assert": "BELİRSİZ: muğlak iş isteği; tek netleştirme sorusu sorulur, delege yapılmaz."
     },
     {
       "id": "tp-11",

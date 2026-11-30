@@ -16,6 +16,12 @@ PLUGIN_DIR = pathlib.Path(__file__).resolve().parents[1]
 EVALS_DIR = PLUGIN_DIR / "evals"
 SKILLS = ["team-protocol", "memory-maintenance"]
 
+# Spec tabanları: skill başına asgari vaka adetleri (toplam/pozitif/negatif).
+CASE_FLOORS = {
+    "team-protocol": {"total": 8, "positive": 5, "negative": 3},
+    "memory-maintenance": {"positive": 3, "negative": 3},
+}
+
 
 def _norm(text):
     return text.casefold().replace("i\u0307", "i")
@@ -41,10 +47,13 @@ def test_trigger_cases_schema():
         assert isinstance(signature, list) and signature
         assert all(isinstance(w, str) and w.strip() for w in signature)
         cases = data["cases"]
-        assert len(cases) >= 3
+        floors = CASE_FLOORS[skill]
+        assert len(cases) >= floors.get("total", 0), (
+            f"{skill}: toplam vaka {floors.get('total')} tabanının altında"
+        )
         ids = [c["id"] for c in cases]
         assert len(ids) == len(set(ids))
-        saw_true = saw_false = False
+        positives = negatives = 0
         for c in cases:
             for key in ("id", "prompt", "should_trigger", "assert"):
                 assert key in c, f"{skill}: vakada {key} eksik"
@@ -52,10 +61,16 @@ def test_trigger_cases_schema():
             assert str(c["id"]).strip()
             assert c["prompt"].strip()
             assert c["assert"].strip()
-            saw_true |= c["should_trigger"]
-            saw_false |= not c["should_trigger"]
-        assert saw_true, f"{skill}: pozitif vaka yok"
-        assert saw_false, f"{skill}: negatif vaka yok"
+            if c["should_trigger"]:
+                positives += 1
+            else:
+                negatives += 1
+        assert positives >= floors["positive"], (
+            f"{skill}: pozitif vaka {floors['positive']} tabanının altında"
+        )
+        assert negatives >= floors["negative"], (
+            f"{skill}: negatif vaka {floors['negative']} tabanının altında"
+        )
 
 
 def test_trigger_signature_separates_cases():
