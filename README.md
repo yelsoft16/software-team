@@ -153,6 +153,8 @@ Skill tetik eşikleri `evals/` altında makinece doğrulanır (pozitif + near-mi
 
 `researcher` sözleşmesi her önemli iddiaya güven derecesi ekler (**A** = doğrudan kaynak okuması, **B** = ikincil kaynak).
 
+Doğrulama bağımsızlığı kuralı test/spec gevşetmeyi yasaklar (çelişki raporlanır, spec düzeltmesi ayrı iş); kurallar tek kaynakta yaşar — kopyalama, bağla.
+
 ## Hafıza bakımı
 
 Plugin hafıza bakımını da takip eder: oturumun **ilk turunda** orkestratörün
