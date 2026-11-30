@@ -221,14 +221,6 @@ def test_skill_dispatch_input_gap_and_redispatch():
         "INPUT GAP",
         "Redispatch",
         "başarısız kalan kabul kriterini",
+        "taze child",
     ]:
         assert needle in section
-
-
-def test_skill_input_gap_is_operationally_wired():
-    """Kesit INPUT GAP ile birlikte 'taze child' dizesini de içermeli —
-    protokolün yeniden dağıtım bağlantısı koptu mu kontrolü."""
-    text = SKILL.read_text(encoding="utf-8")
-    section = text.split("## Dağıtım kuralları (dispatch)", 1)[1].split("\n## ", 1)[0]
-    assert "INPUT GAP" in section
-    assert "taze child" in section

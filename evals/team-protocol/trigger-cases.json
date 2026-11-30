@@ -67,7 +67,7 @@
       "id": "tp-11",
       "prompt": "şu paragrafı Türkçeye çevir",
       "should_trigger": false,
-      "assert": "Alakasız tek adım: çeviri doğrudan yanıtlanır, delege yapılmaz."
+      "assert": "SOHBET: çeviri tek adımlık hızlı cevaptır; doğrudan yanıtlanır, delege yapılmaz."
     }
   ]
 }
