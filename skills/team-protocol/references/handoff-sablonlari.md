@@ -54,6 +54,8 @@ Kabul ölçütleri durumu:
 - [madde] — geçti / kaldı
 - [madde] — geçti / kaldı
 
+Slop denetimi: [yapıldı / yapılamadı] — [gerekçe; sonuç]
+
 Revizyon talimatı:
 "Yalnız listelenen bulguları düzelt; yeni özellik, refaktör veya kapsam
 genişletme YAPMA. Tümü düzeltildiğinde yeniden incelemeye gönder."
@@ -101,7 +103,9 @@ işaretleme kullanıcıya aittir.
 ## Kullanım kılavuzu
 
 - Kriterlerin tamamı karşılanmışsa → 1. İnceleme ONAY şablonu.
-- KRİTİK/ÖNEMLİ/MİNÖR bulgu kalmışsa → 2. İnceleme RET şablonu.
+- KRİTİK/ÖNEMLİ bulgu kalmışsa → 2. İnceleme RET şablonu.
+- Yalnız MİNÖR bulgu kaldıysa karar, rol sözleşmesindeki eşik kuralına göre
+  verilir (ONAY'a dönebilir); minörler Sonraki adım'a yazılır.
 - 2. revizyon turunda hâlâ RET ise → 3. Tıkanma / kullanıcıya karar raporu.
 - Alanı eksik doldurulmuş şablon geçerli handoff sayılmaz; rapor
   tamamlanmamış sayılır ve tamamlattırılır.

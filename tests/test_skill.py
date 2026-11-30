@@ -201,3 +201,12 @@ def test_rol_sozlesmeleri_qa_evidence_rules():
         "Kota yasağı",
     ]:
         assert needle in section
+
+
+def test_handoff_templates_ret_carries_slop_check():
+    """RET kesiti slop denetimi satırını taşımalı (ONAY'daki gibi). Doseya
+    genelinde aransaydı ONAY'daki satır iğneyi tautolojik yapardı."""
+    HANDOFF = PLUGIN_DIR / "skills" / "team-protocol" / "references" / "handoff-sablonlari.md"
+    text = HANDOFF.read_text(encoding="utf-8")
+    ret_section = text.split("## 2.", 1)[1].split("## 3.", 1)[0]
+    assert "Slop denetimi" in ret_section
