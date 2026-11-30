@@ -82,7 +82,13 @@ def test_rol_sozlesmeleri_researcher_confidence_label():
     assert ref.is_file()
     text = ref.read_text(encoding="utf-8")
     section = text.split("## researcher", 1)[1].split("\n## ", 1)[0]
-    for needle in ["doğrudan kaynak okuması", "ikincil kaynak"]:
+    for needle in [
+        "doğrudan kaynak okuması",
+        "ikincil kaynak",
+        "ikincil ya da daha zayıf dayanakta iddia \"çıkarım\" işaretli kalır",
+        "**A**",
+        "**B**",
+    ]:
         assert needle in section
 
 
