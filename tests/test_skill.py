@@ -194,7 +194,7 @@ def test_rol_sozlesmeleri_qa_evidence_rules():
     kapsam boşluğu, kota yasağı."""
     ref = PLUGIN_DIR / "skills" / "team-protocol" / "references" / "rol-sozlesmeleri.md"
     text = ref.read_text(encoding="utf-8")
-    section = text.split("## qa", 1)[1]
+    section = text.split("## qa", 1)[1].split("\n## ", 1)[0]
     for needle in [
         "Görünüm ≠ davranış",
         "Kapsam boşluğu",

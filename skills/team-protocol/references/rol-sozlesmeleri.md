@@ -245,7 +245,7 @@ biçimine uymuyorsa reddedilir.
 - Bulgular: şiddet + dosya:satır + ne yapılmalı. EN FAZLA 3 bloker: her biri
   ihlal edilen kriter + tek satır gözlem + kanıt işaretçisi. DEĞİŞİKLİK İSTE =
   KRİTİK/ÖNEMLİ bulgu kalmış demektir.
-- Bulgu kalıbı: `[ŞİDDET] Başlık — Açıklama — Neden — Düzeltme — Kanıt` — alan detayları `handoff-sablonlari.md` RET şablonuyla aynı yedi alanla yazılır.
+- Bulgu kalıbı: `[ŞİDDET] Başlık — Açıklama — Neden — Düzeltme — Kanıt` — RET raporunda genişletilir: `Neden` = Beklenen–Gerçekleşen farkının gerekçesi (Açıklama'ya da yazılabilir), `Düzeltme` → `Düzeltme talimatı` + `Değiştirilecek dosya(lar)`.
 - Slop denetimi notu (yapıldı / yapılamadı + gerekçe + bulgular). Kanıtsız
   başarı sunumu = bloker.
 
