@@ -69,6 +69,28 @@ geçerlidir, `enabled: false` olanlar ne rotada ne çizelgede vardır):
 3. **Delege zarfı:** Her dağıtım şu dört alanı taşır: **alıcı** (tek rol;
    fan-out ise satır satır) · **iş tipi** · **beklenen çıktı şablonu** ·
    **kabul kriteri**. Alıcısı veya çıktısı yazılmayan dağıtım yapılmaz.
+4. **Çıktı iskeleti:** Her çocuk raporu sabit iskelet taşır —
+   **Özet** (≤5 satır) · **Bulgular** (her madde kanıt yoluyla:
+   dosya:satır / URL / komut çıktısı) · **Öğrenimler** (mevcut
+   sözleşme korunur) · **Açık Sorular** (cevaplanmadan ilerlenmez) ·
+   **Sonraki adım**.
+5. **İnceleme kapısı:** İkinci görüş/inceleme çıktısı = numaralı
+   bulgular (her biri neden + nasıl düzeltilir) + tek satır karar:
+   **ONAY/RET**. İnceleyen rol üreticiden farklı olmalı
+   (**self-review yasak**). RET ise en fazla **2 revizyon** turu;
+   2. turda hâlâ RET ise döngü durur, çözülemeyen maddeler
+   kullanıcıya raporlanır. "Bulgu yok" diyen inceleme, kriter
+   listesinin her maddesine tek tek cevap vermeden kabul edilmez.
+6. **Tıkanma dedektörü:** Çocuk aynı bulguyu/komutu 2. kez
+   tekrarlarsa orkestratör **farklı yaklaş** ister (aynı çıktı
+   yasak); 3. tekrarda çocuk **durdurulur** ve kullanıcıya tek satır
+   tıkanma bildirimi gider. Raporda "yeni kanıt yok" varsa rapor
+   tamamlanmış sayılmaz.
+7. **Sınırlar:** fan-out ≤4 (config `max_concurrent_children`),
+   çocuk çocuk açmaz (`max_spawn_depth: 1`), her dağıtımda
+   **maliyet sınıfı** etiketi: **hafif/orta/ağır** (hafif = 1
+   arama; orta = dosya taraması; ağır = tam rapor). Sınıf aşılırsa
+   çocuk durur ve gerekçe ister.
 
 ## Sonuç toplama ve doğrulama
 
@@ -142,8 +164,8 @@ Rolle özel sözleşmeler (çıktı biçimi, başarı/başarısızlık koşullar
 ## Fallback kuralları
 
 - Rota seçilmeyen iş **orkestratörde kalır**: ekip bilinçli olarak model_map
-  `default` rotası tanımlamaz, rotasız görevler senin modelinde koşar. Küçük
-  işleri (tek satırlık düzeltme, isim sorma) delege etme.
+  `default` rotası tanımlamaz, rotasız görevler senin modelinde koşar.
+  Küçük işleri (tek satırlık düzeltme, isim sorma) delege etme.
 - Child başarısız veya boş rapor dönerse: bir kez taze child'la yeniden dene;
   yine olmazsa işi kendin yap ya da debugger'a kök neden analizi aç.
 - Yeni rol icat etme: ekip bu 9 rolden ibarettir. Gereken rol çizelgede yoksa

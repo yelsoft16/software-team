@@ -104,3 +104,28 @@ def test_skill_auto_delegation_gate_sizing_envelope():
         "kabul kriteri",
     ]:
         assert needle in text
+
+
+def test_skill_auto_delegation_report_review_stall_limits():
+    text = SKILL.read_text(encoding="utf-8")
+    for needle in [
+        "Özet",
+        "Bulgular",
+        "Açık Sorular",
+        "Sonraki adım",
+        "ONAY/RET",
+        "self-review yasak",
+        "2 revizyon",
+        "farklı yaklaş",
+        "durdurulur",
+        "maliyet sınıfı",
+        "hafif/orta/ağır",
+    ]:
+        assert needle in text
+
+
+def test_skill_auto_delegation_consistency_guards():
+    text = SKILL.read_text(encoding="utf-8")
+    # mevcut fallback ve hafıza döngüsü kuralları yerinde durmalı
+    for needle in ["Küçük işleri", "Hafıza döngüsü", "Öğrenimler", "fan-out ≤4"]:
+        assert needle in text
