@@ -145,6 +145,8 @@ döngüsünden geçer (dispatch öncesi recall, rapor sözleşmesinde zorunlu
 Öğrenimler bölümü, görev sonrası hindsight'a retain); ayrıntılar
 `team-protocol` skill'inde.
 
+Gündelik sohbette otomatik delege: ön kapı sınıflandırması, S/M/L/XL boyut merdiveni ve kanıt raporu iskeletiyle işler otomatik dağılır.
+
 ## Hafıza bakımı
 
 Plugin hafıza bakımını da takip eder: oturumun **ilk turunda** orkestratörün
