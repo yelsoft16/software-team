@@ -147,6 +147,8 @@ döngüsünden geçer (dispatch öncesi recall, rapor sözleşmesinde zorunlu
 
 Gündelik sohbette otomatik delege: ön kapı sınıflandırması, S/M/L/XL boyut merdiveni ve kanıt raporu iskeletiyle işler otomatik dağılır.
 
+İnceleme çıktıları standart handoff şablonlarıyla yazılır (ONAY / RET / tıkanma raporu — `skills/team-protocol/references/handoff-sablonlari.md`); rol sözleşmeleri kanıt kurallarını (görünüm ≠ davranış, kapsam boşluğu, kota yasağı) ve bulgu kalıbını taşır.
+
 ## Hafıza bakımı
 
 Plugin hafıza bakımını da takip eder: oturumun **ilk turunda** orkestratörün
