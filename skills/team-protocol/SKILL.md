@@ -112,6 +112,9 @@ Mevcut kurallarla çelişmezlik için üç uzlaştırma kuralı:
 - **İşkelet zarflığı:** Maddi 4'teki iskelet yalnız üst seviye zarftır;
   rol sözleşmesinin zorunlu kıldığı alanlar iskeletin ilgili bölümlerine
   (**Bulgular** / **Sonraki adım**) yerleşir.
+- **Kural tek kaynakta yaşar:** aynı kural iki dosyaya kopyalanmaz; sahibi
+  olan dosyada değiştirilir, diğerleri bağlantı verir. Kopya kural, karar
+  sözlüğü çelişkisi gibi sessiz uyumsuzluk doğurur.
 
 ## Sonuç toplama ve doğrulama
 

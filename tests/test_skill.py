@@ -240,3 +240,26 @@ def test_skill_dispatch_input_gap_and_redispatch():
         "taze child",
     ]:
         assert needle in section
+
+
+def test_rol_sozlesmeleri_implementer_verification_independence():
+    """Uygulayıcı kesiti doğrulama bağımsızlığı kuralını taşımalı
+    (iğne cümleleri tek satırda kesintisiz yazılır)."""
+    ref = PLUGIN_DIR / "skills" / "team-protocol" / "references" / "rol-sozlesmeleri.md"
+    text = ref.read_text(encoding="utf-8")
+    section = text.split("## implementer", 1)[1].split("\n## ", 1)[0]
+    for needle in [
+        "spec uygulamaya değil",
+        "ayrı iş olarak açılır",
+    ]:
+        assert needle in section
+
+
+def test_skill_single_source_rule():
+    """Tek kaynak kuralı tam olarak uzlaştırma kuralları listesinin içinde
+    durmalı (iğne dizesi tek satırda kesintisiz yazılır)."""
+    text = SKILL.read_text(encoding="utf-8")
+    section = text.split("## Otomatik delege (gündelik sohbet)", 1)[1].split(
+        "## Sonuç toplama ve doğrulama", 1
+    )[0]
+    assert "Kural tek kaynakta yaşar" in section

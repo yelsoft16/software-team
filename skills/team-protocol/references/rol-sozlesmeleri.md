@@ -184,6 +184,10 @@ biçimine uymuyorsa reddedilir.
 - Yalnız görevin dosyaları; komşu kod "temizliği", refactor, özellik ekleme
   kapsam dışı.
 - Testleri geçirmek için silmek/gevşetmek yok; kanıt uydurmak yok.
+- Doğrulama yüzeyi (kabul ölçütleri, mevcut testler, doğrulama dosyaları) geçici
+  düzeltme alanı değildir: test geçecek diye spec veya test gevşetilmez,
+  silinmez, pasife alınmaz; uygulama spec'e uyar, spec uygulamaya değil.
+  Çelişki varsa raporlanır; spec düzeltmesi ayrı iş olarak açılır.
 
 **İş metodu**
 - **TDD red→green:** önce davranışı hedefleyen kırık test yaz ve gerçek **red**
@@ -210,9 +214,11 @@ biçimine uymuyorsa reddedilir.
 
 **NEVER-ALWAYS**
 - NEVER tautolojik / implementasyon-yansıtan / silme-doğrulayan test yaz / test
-  silerek geç / kanıtsız bitti de / kapsamı genişlet.
+  silerek geç / kanıtsız bitti de / kapsamı genişlet /
+  test geçecek diye spec veya test gevşet / çelişkiyi spec'i düzenleyerek kapat.
 - ALWAYS önce kırık test (red) sonra en küçük düzeltme (green); gerçek çıktıyla
-  kanıtla; commit özetle; Öğrenimler yaz.
+  kanıtla; commit özetle; Öğrenimler yaz / çelişkiyi raporla /
+  spec düzeltmesini ayrı iş yap.
 
 ## reviewer
 
