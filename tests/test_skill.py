@@ -144,3 +144,29 @@ def test_skill_auto_delegation_consistency_guards():
     # mevcut fallback ve hafıza döngüsü kuralları yerinde durmalı
     for needle in ["Küçük işleri", "Hafıza döngüsü", "Öğrenimler", "fan-out ≤4"]:
         assert needle in text
+
+
+HANDOFF = PLUGIN_DIR / "skills" / "team-protocol" / "references" / "handoff-sablonlari.md"
+
+
+def test_handoff_templates_verdict_shapes():
+    """The handoff templates file exists and pins the mandated verdict shapes:
+    ONAY/RET decision lines, the RET finding block fields, the fixed revision
+    instruction, and the stall report's root-cause + decision-options blocks."""
+    assert HANDOFF.is_file()
+    text = HANDOFF.read_text(encoding="utf-8") if HANDOFF.is_file() else ""
+    for needle in [
+        "Karar: ONAY",
+        "Karar: RET",
+        "Düzeltme talimatı",
+        "Değiştirilecek",
+        "Yalnız listelenen",
+        "Kök neden",
+        "Karar seçenekleri",
+    ]:
+        assert needle in text
+
+
+def test_skill_links_handoff_templates():
+    text = SKILL.read_text(encoding="utf-8")
+    assert "handoff-sablonlari" in text

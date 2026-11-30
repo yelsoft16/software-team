@@ -126,6 +126,8 @@ listesinden geçer ve sonuç raporuna not edilir:
 - slop denetimi — tautolojik test, implementasyonu yansıtan test, yalnızca
   silmeyi doğrulayan test, gereksiz soyutlama kontrol edilir ve rapora not
   edilir.
+- İnceleme ONAY/RET çıktıları ve tıkanma raporu biçimlerini
+  `references/handoff-sablonlari.md` şablonlarını izler.
 
 ## Hafıza döngüsü (memory-aware orchestration)
 
