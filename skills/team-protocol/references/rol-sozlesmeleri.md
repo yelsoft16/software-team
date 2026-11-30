@@ -347,7 +347,7 @@ biçimine uymuyorsa reddedilir.
 - Artifact'ları geçerli kanıt dizinine yaz (çağıranın belirttiği dizin ya da
   çalışma denemesi dizini); matris dosyası da oraya yazılır.
 - **Görünüm ≠ davranış:** ekran görüntüsü yalnız görünümü kanıtlar; gönderim, kalıcılık, etkileşim gibi davranış iddiaları assertion / kayıtlı çıktı / iz ile kanıtlanır. Ekran görüntüsü tek başına davranış kanıtı sayılmaz.
-- **Kapsam boşluğu:** test edilen kapsam ile test edilmeyen kalan boşluk matriste açıkça listelenir; "test edildi" sınırı yazarsız iddia edilemez.
+- **Kapsam boşluğu:** test edilen kapsam ile test edilmeyen kalan boşluk matriste açıkça listelenir; "test edildi" sınırı yazısız iddia edilemez.
 - **Kota yasağı:** bulgu uydurma ya da puan doldurma için şişirme yok; meşru "sıfır tekrarlanabilir bulgu" geçerli sonuçtur, beklentiye uymak için sonuç aşağı çekilemez.
 
 **Çıktı biçimi**
