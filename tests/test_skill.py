@@ -210,3 +210,25 @@ def test_handoff_templates_ret_carries_slop_check():
     text = HANDOFF.read_text(encoding="utf-8")
     ret_section = text.split("## 2.", 1)[1].split("## 3.", 1)[0]
     assert "Slop denetimi" in ret_section
+
+
+def test_skill_dispatch_input_gap_and_redispatch():
+    """INPUT GAP protokolü ve Redispatch kuralı tam olarak 'Dağıtım kuralları'
+    bölümünün içinde durmalı (iğne cümleleri tek satırda kesintisiz yazılır)."""
+    text = SKILL.read_text(encoding="utf-8")
+    section = text.split("## Dağıtım kuralları (dispatch)", 1)[1].split("\n## ", 1)[0]
+    for needle in [
+        "INPUT GAP",
+        "Redispatch",
+        "başarısız kalan kabul kriterini",
+    ]:
+        assert needle in section
+
+
+def test_skill_input_gap_is_operationally_wired():
+    """Kesit INPUT GAP ile birlikte 'taze child' dizesini de içermeli —
+    protokolün yeniden dağıtım bağlantısı koptu mu kontrolü."""
+    text = SKILL.read_text(encoding="utf-8")
+    section = text.split("## Dağıtım kuralları (dispatch)", 1)[1].split("\n## ", 1)[0]
+    assert "INPUT GAP" in section
+    assert "taze child" in section

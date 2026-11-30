@@ -46,6 +46,13 @@ geçerlidir, `enabled: false` olanlar ne rotada ne çizelgede vardır):
 - **Rolün prompt'unu team.jsonc'ten oku** (`~/.hermes/software-team/team.jsonc`
   içindeki `prompt` alanı) ve child'ın goal/context'ine ekle — çizelgede
   prompt yoktur, config dosyasında durur.
+- **INPUT GAP protokolü:** Girdi eksik ya da çelişkiliyse child uydurmaz —
+  raporun en başına `INPUT GAP` + tek satırda eksik/çelişkili girdiyi yazar
+  ve elindekilerle devam eder; orkestratör girdiyi tamamlayıp taze child ile
+  yeniden dağıtır. Bu, "Varsayım yasağı"nın operasyonel karşılığıdır.
+- **Redispatch kuralı:** Her dağıtım tazedir; revizyon/FIX dönüşünde yeni
+  brief başarısız kalan kabul kriterini isimleyerek yazılır ve girdiler
+  yeniden tam olarak verilir; eski çağrının üstüne devam edilmez.
 - Bir child = bir görev. Bağımsız işler paralel dağıtılır
   (`dispatching-parallel-agents`), bağımlı işler sırayla; `max_parallel`
   eşzamanlılığı sınırlar.
