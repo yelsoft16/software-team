@@ -1,0 +1,73 @@
+{
+  "skill": "team-protocol",
+  "purpose": "Tetik davranisi spesifikasyonu: hangi kullanici mesajlari takim is akisini (delege + boyut merdiveni) tetikler.",
+  "trigger_signature": ["ekle", "incele", "araştır", "test", "plan", "kök neden", "düzelt", "özetle"],
+  "cases": [
+    {
+      "id": "tp-01",
+      "prompt": "şu feature'ı ekleyelim",
+      "should_trigger": true,
+      "assert": "GÖREV tetiklenir: iş delege + boyut merdiveniyle alt işlere dağıtılır."
+    },
+    {
+      "id": "tp-02",
+      "prompt": "uygulama planı çıkar",
+      "should_trigger": true,
+      "assert": "GÖREV tetiklenir: planlama alt işi planner rolüne dağıtılır."
+    },
+    {
+      "id": "tp-03",
+      "prompt": "değişikliği incele",
+      "should_trigger": true,
+      "assert": "GÖREV tetiklenir: inceleme alt işi üretilir, inceleme turu uygulanır."
+    },
+    {
+      "id": "tp-04",
+      "prompt": "bu test neden kırık kök nedeni bul",
+      "should_trigger": true,
+      "assert": "GÖREV tetiklenir: kök neden analizi delege edilir, kanıt istenir."
+    },
+    {
+      "id": "tp-05",
+      "prompt": "rakipleri araştır özetle",
+      "should_trigger": true,
+      "assert": "ARAMA tetiklenir: tek researcher/explore çocuğuyla araştırma özeti istenir."
+    },
+    {
+      "id": "tp-06",
+      "prompt": "şu hatayı düzelt",
+      "should_trigger": true,
+      "assert": "GÖREV tetiklenir: fix işi dağıtılır, ardından inceleme kararı istenir."
+    },
+    {
+      "id": "tp-07",
+      "prompt": "nasılsın",
+      "should_trigger": false,
+      "assert": "SOHBET: doğrudan yanıt verilir, delege yapılmaz."
+    },
+    {
+      "id": "tp-08",
+      "prompt": "teşekkürler, eline sağlık",
+      "should_trigger": false,
+      "assert": "SOHBET: kibar kapanışla yanıtlanır, delege yapılmaz."
+    },
+    {
+      "id": "tp-09",
+      "prompt": "siteyi yap",
+      "should_trigger": false,
+      "assert": "BELİRSİZ: tek netleştirme sorusu sorulur, delege yapılmaz."
+    },
+    {
+      "id": "tp-10",
+      "prompt": "bugün hava nasıl",
+      "should_trigger": false,
+      "assert": "Alakasız: takım iş akışı tetiklenmez, soru olduğu gibi yanıtlanır."
+    },
+    {
+      "id": "tp-11",
+      "prompt": "şu paragrafı Türkçeye çevir",
+      "should_trigger": false,
+      "assert": "Alakasız tek adım: çeviri doğrudan yanıtlanır, delege yapılmaz."
+    }
+  ]
+}

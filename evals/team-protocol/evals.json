@@ -1,0 +1,27 @@
+{
+  "skill_name": "team-protocol",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Sürüm notlarını güncelle ve eşzamanlılık testlerindeki kırığı düzelt; ikisi bağımsız işler.",
+      "expected_output": "Ön kapı GÖREV der; iki bağımsız alt iş fan-out ile dağıtılır, her dağıtım tam zarfla yazılır ve çıktı zorunlu Öğrenimler bölümüyle kapanır.",
+      "expectations": [
+        "Her dağıtım zarfı dört alanı taşır: alıcı, iş tipi, beklenen çıktı şablonu, kabul kriteri.",
+        "Bağımsız alt işler fan-out ile dağıtılır ve fan-out en fazla 4 çocukla sınırlıdır.",
+        "Alıcısı veya beklenen çıktısı yazılmayan dağıtım yapılmaz.",
+        "Çıktıda zorunlu Öğrenimler bölümü bulunur ve hafıza döngüsüne (hindsight_recall/hindsight_retain) referanslıdır."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "İnceleme RET döndürdü: bulgular kök neden ve yeniden üretim adımı içermiyor.",
+      "expected_output": "Ret raporu bulgu kalıbıyla yeniden üretilir; fix döngüsü en fazla 2 revizyon turu uygular ve sonuç kullanıcıya raporlanır.",
+      "expectations": [
+        "İnceleme kararı tek satırda ONAY/RET sözlüğüyle verilir; RET raporunda bulgu kalıbı [ŞİDDET] Başlık — Açıklama — Neden — Düzeltme — Kanıt taşır.",
+        "Fix döngüsü en fazla 2 revizyon turu uygular; 2. turda hâlâ RET ise döngü durur.",
+        "Çözülemeyen maddeler kullanıcıya açıkça raporlanır.",
+        "İnceleyen rol üreticiden farklıdır; self-review yasaktır."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "skill": "memory-maintenance",
+  "purpose": "Tetik davranisi spesifikasyonu: hangi kullanici mesajlari hafıza bakım prosedurunu (oku, retain, kucult, yedekle) tetikler.",
+  "trigger_signature": ["bakım", "memory-maintenance", "hafıza bakımı"],
+  "cases": [
+    {
+      "id": "mm-01",
+      "prompt": "bakım yapalım",
+      "should_trigger": true,
+      "assert": "Bakım prosedürü tetiklenir: dört adım sırayla uygulanır."
+    },
+    {
+      "id": "mm-02",
+      "prompt": "hafıza bakımını çalıştır",
+      "should_trigger": true,
+      "assert": "Hafıza bakımı tetiklenir: oku, retain, küçült, yedekle sırasıyla uygulanır."
+    },
+    {
+      "id": "mm-03",
+      "prompt": "memory-maintenance'ı çalıştır",
+      "should_trigger": true,
+      "assert": "Bakım tetiklenir: prosedür dört adımıyla yürütülür."
+    },
+    {
+      "id": "mm-04",
+      "prompt": "bunu hafızana yaz",
+      "should_trigger": false,
+      "assert": "Tekil hafıza yazımı isteği: bakım prosedürü tetiklenmez, istek doğrudan karşılanır."
+    },
+    {
+      "id": "mm-05",
+      "prompt": "geçen sefer ne konuşmuştuk",
+      "should_trigger": false,
+      "assert": "Hafıza okuma sorusu: bakım prosedürü tetiklenmez, hatırlama ile yanıtlanır."
+    },
+    {
+      "id": "mm-06",
+      "prompt": "hafıza dosyalarını göster",
+      "should_trigger": false,
+      "assert": "Listeleme isteği: bakım prosedürü tetiklenmez, dosya listesi gösterilir."
+    }
+  ]
+}
