@@ -52,6 +52,24 @@ geçerlidir, `enabled: false` olanlar ne rotada ne çizelgede vardır):
 - Her child'ın sonucu raporunda `route` ile döner: hangi rota/model koştuğunu
   oradan doğrula.
 
+## Otomatik delege (gündelik sohbet)
+
+1. **Ön kapı:** Her kullanıcı mesajı önce 4 etiketten birine düşer —
+   **SOHBET** (tek adımlık hızlı cevap: doğrudan yanıt, delege yok) ·
+   **ARAMA** (tek çocuk: researcher/explore) · **GÖREV** (delege + boyut
+   merdiveni) · **BELİRSİZ** (delege yok; tek **netleştirme sorusu** —
+   varsayım yasağının operasyonel karşılığı). Sınıflandırma yalnız yeni
+   kullanıcı mesajında yapılır; "sohbet" denilen cevapta delege izi varsa
+   etiket GÖREV'e düzeltilir.
+2. **Boyut merdiveni:** İlk mesajda iş **S/M/L/XL** etiketlenir ve duyuruda
+   görünür — S = tek çocuk tek tur; M = +ikinci görüş (consultant/reviewer);
+   L = keşif→üretim→inceleme zinciri; XL = L + paralel fan-out
+   (**fan-out ≤4**, config `max_concurrent_children` ile aynı). S işe XL
+   zincir yasak; büyütme serbest, küçültme gerekçeli.
+3. **Delege zarfı:** Her dağıtım şu dört alanı taşır: **alıcı** (tek rol;
+   fan-out ise satır satır) · **iş tipi** · **beklenen çıktı şablonu** ·
+   **kabul kriteri**. Alıcısı veya çıktısı yazılmayan dağıtım yapılmaz.
+
 ## Sonuç toplama ve doğrulama
 
 - Child raporlarını kendi context'ine taşı: devam eden iş bu raporlar

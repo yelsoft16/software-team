@@ -87,3 +87,20 @@ def test_skill_description_fits_catalogue_limit():
     # Non-empty: the description is the model's selection signal. ≤60 chars:
     # Hermes' catalogue limit (Task 1 review noted it).
     assert 0 < len(description) <= 60
+
+
+def test_skill_auto_delegation_gate_sizing_envelope():
+    text = SKILL.read_text(encoding="utf-8")
+    for needle in [
+        "## Otomatik delege (gündelik sohbet)",
+        "SOHBET",
+        "ARAMA",
+        "GÖREV",
+        "BELİRSİZ",
+        "netleştirme sorusu",
+        "S/M/L/XL",
+        "alıcı",
+        "iş tipi",
+        "kabul kriteri",
+    ]:
+        assert needle in text
