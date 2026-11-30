@@ -99,7 +99,7 @@ geçerlidir, `enabled: false` olanlar ne rotada ne çizelgede vardır):
    arama; orta = dosya taraması; ağır = tam rapor). Sınıf aşılırsa
    çocuk durur ve gerekçe ister.
 
-Mevcut kurallarla çelişmezlik için üç uzlaştırma kuralı:
+Mevcut kurallarla çelişmezlik için dört uzlaştırma kuralı:
 
 - **Küçük GÖREV kesiti:** Ön kapıdan **GÖREV** etiketi alan iş boyut
   merdiveni öncesi Fallback kesitinden geçer — Fallback'teki küçük işler

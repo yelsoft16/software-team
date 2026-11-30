@@ -183,7 +183,7 @@ biçimine uymuyorsa reddedilir.
 **Kısıtlar**
 - Yalnız görevin dosyaları; komşu kod "temizliği", refactor, özellik ekleme
   kapsam dışı.
-- Testleri geçirmek için silmek/gevşetmek yok; kanıt uydurmak yok.
+- Kanıt uydurmak yok; test/spec gevşetme yasağı için bkz. yukarıdaki son madde.
 - Doğrulama yüzeyi (kabul ölçütleri, mevcut testler, doğrulama dosyaları) geçici
   düzeltme alanı değildir: test geçecek diye spec veya test gevşetilmez,
   silinmez, pasife alınmaz; uygulama spec'e uyar, spec uygulamaya değil.
