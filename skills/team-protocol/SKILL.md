@@ -92,6 +92,20 @@ geçerlidir, `enabled: false` olanlar ne rotada ne çizelgede vardır):
    arama; orta = dosya taraması; ağır = tam rapor). Sınıf aşılırsa
    çocuk durur ve gerekçe ister.
 
+Mevcut kurallarla çelişmezlik için üç uzlaştırma kuralı:
+
+- **Küçük GÖREV kesiti:** Ön kapıdan **GÖREV** etiketi alan iş boyut
+  merdiveni öncesi Fallback kesitinden geçer — Fallback'teki küçük işler
+  orkestratörde kalır, yalnız eşiği aşan GÖREV'ler S/M/L/XL etiketlenip
+  delege edilir.
+- **Karar sözlüğü mutlaklığı:** Rol sözleşmesi
+  (`references/rol-sozlesmeleri.md`) farklı bir karar sözlüğü zorunlu
+  kılıyorsa rol sözleşmesi kazanır;
+  **ONAY/RET** yalnız varsayılan sözlüktür.
+- **İşkelet zarflığı:** Maddi 4'teki iskelet yalnız üst seviye zarftır;
+  rol sözleşmesinin zorunlu kıldığı alanlar iskeletin ilgili bölümlerine
+  (**Bulgular** / **Sonraki adım**) yerleşir.
+
 ## Sonuç toplama ve doğrulama
 
 - Child raporlarını kendi context'ine taşı: devam eden iş bu raporlar

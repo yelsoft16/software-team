@@ -124,6 +124,21 @@ def test_skill_auto_delegation_report_review_stall_limits():
         assert needle in text
 
 
+def test_skill_auto_delegation_reconciliation_sentences_placement():
+    """Üç uzlaştırma cümlesi tam olarak 'Otomatik delege' bölümünün içinde
+    durmalı (Minor bulgu: eski needle'lar bölüm sınırı doğrulamıyordu)."""
+    text = SKILL.read_text(encoding="utf-8")
+    section = text.split("## Otomatik delege (gündelik sohbet)", 1)[1].split(
+        "## Sonuç toplama ve doğrulama", 1
+    )[0]
+    for needle in [
+        "Küçük GÖREV kesiti",
+        "yalnız varsayılan sözlüktür",
+        "iskelet yalnız üst seviye zarftır",
+    ]:
+        assert needle in section
+
+
 def test_skill_auto_delegation_consistency_guards():
     text = SKILL.read_text(encoding="utf-8")
     # mevcut fallback ve hafıza döngüsü kuralları yerinde durmalı
