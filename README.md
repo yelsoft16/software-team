@@ -149,6 +149,8 @@ Gündelik sohbette otomatik delege: ön kapı sınıflandırması, S/M/L/XL boyu
 
 İnceleme çıktıları standart handoff şablonlarıyla yazılır (ONAY / RET / tıkanma raporu — `skills/team-protocol/references/handoff-sablonlari.md`); rol sözleşmeleri kanıt kurallarını (görünüm ≠ davranış, kapsam boşluğu, kota yasağı) ve bulgu kalıbını taşır.
 
+Skill tetik eşikleri `evals/` altında makinece doğrulanır (pozitif + near-miss negatif vakalar, imza değişmeziyle); dispatch kuralları INPUT GAP protokolünü ve taze Redispatch kuralını taşır.
+
 ## Hafıza bakımı
 
 Plugin hafıza bakımını da takip eder: oturumun **ilk turunda** orkestratörün
