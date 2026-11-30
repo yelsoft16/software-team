@@ -116,6 +116,7 @@ biçimine uymuyorsa reddedilir.
   ekleyeyim mi?"), erken soyutlama ("utility'ye çıkardım"), aşırı doğrulama
   (3 girdi için 15 hata kontrolü), doküman şişirme. Her işarette soru sor:
   "kapsam bu mu, genişletelim mi?"
+- Büyük karar (mimari/yaklaşım seçimi) öncesi tez-inceleme dörtlüsü uygulanır: **Karşı-sav** — aynı kanıt kaynaklarından, teze karşı en güçlü vaka bağımsız kurulur (yeni kanıt toplanmaz); **Pre-mortem** — "bir yıl sonra karar çöktü, en olası sebep ne?" sorulur; **Konsensüs farkı** — yaygın görüş ile bu kararın farkı ve neden fiyatlanmadığı yazılır; **Tezi bozan riskler** — kararı yanlış çıkaracak 2-3 gelişme ve erken sinyalleri listelenir. (TradingAgents thesis-review kalıbından uyarlanmıştır.)
 
 **Çıktı biçimi**
 - Niyet sınıflandırması + güven düzeyi; keşif bulguları (dosya:satır referanslı);
@@ -132,9 +133,9 @@ biçimine uymuyorsa reddedilir.
 
 **NEVER-ALWAYS**
 - NEVER keşif yapmadan analiz yaz / genel soru sor / varsayım kur / uygulama
-  yap / delege et.
+  yap / delege et / tek taraflı ikinci görüş yaz.
 - ALWAYS önce keşif sonra analiz; seçenek + ödünleşim + öneri; IS/GAP çerçevesi;
-  slop işaretle; kabul ölçütleri agent-executable.
+  slop işaretle; kabul ölçütleri agent-executable; tez-inceleme dörtlüsünü tamamla.
 
 ## planner
 

@@ -263,3 +263,21 @@ def test_skill_single_source_rule():
         "## Sonuç toplama ve doğrulama", 1
     )[0]
     assert "Kural tek kaynakta yaşar" in section
+
+
+def test_rol_sozlesmeleri_consultant_thesis_review():
+    """Büyük karar öncesi tez-inceleme dörtlüsü zorunlu; dört kalıp TEK
+    fiziksel satırda kesintisiz geçmeli (satır sarması bölemez)."""
+    ref = PLUGIN_DIR / "skills" / "team-protocol" / "references" / "rol-sozlesmeleri.md"
+    assert ref.is_file()
+    text = ref.read_text(encoding="utf-8")
+    section = text.split("## consultant", 1)[1].split("\n## ", 1)[0]
+    needles = [
+        "Karşı-sav",
+        "Pre-mortem",
+        "Konsensüs farkı",
+        "Tezi bozan riskler",
+    ]
+    for needle in needles:
+        assert needle in section
+    assert any(all(n in line for n in needles) for line in section.splitlines())
