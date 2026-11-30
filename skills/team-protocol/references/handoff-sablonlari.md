@@ -28,7 +28,8 @@ Sonraki adım: [kime gidiyor, hangi biçimde]
 ```
 
 Her doğrulanan madde tek satırdır ve sonunda kanıt işaretçisi taşır;
-işaretçisiz madde doğrulanmış sayılmaz.
+işaretçisiz madde doğrulanmış sayılmaz. [N], RET şablonundakiyle aynı:
+düzeltme/biçim turunun numarasıdır.
 
 ## 2. İnceleme RET şablonu
 
