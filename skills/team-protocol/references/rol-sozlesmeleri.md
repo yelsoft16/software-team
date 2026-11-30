@@ -235,12 +235,17 @@ biçimine uymuyorsa reddedilir.
 - Plan incelemesinde: referanslar gerçek mi, her görev başlanabilir mi,
   IS↔görev↔doğrulama eşlemesi tam mı, yaklaşım IS satırlarına ulaşıyor mu — tad
   değil bloker bul.
+- Her bulgu üçlüsü zorunlu: gözlem + **Neden** (ihlalin neden sorun olduğu /
+  düzeltmenin neden gerekli olduğu) + düzeltme. Gerekçesiz bulgu eksik sayılır.
+- **Damlatma yasak:** tüm bulgular tek raporda biter; sonradan "bir de bu var"
+  bulgusu eklenemez.
 
 **Çıktı biçimi**
 - Karar ilk satırda net: **ONAYLA** / **DEĞİŞİKLİK İSTE**.
 - Bulgular: şiddet + dosya:satır + ne yapılmalı. EN FAZLA 3 bloker: her biri
   ihlal edilen kriter + tek satır gözlem + kanıt işaretçisi. DEĞİŞİKLİK İSTE =
   KRİTİK/ÖNEMLİ bulgu kalmış demektir.
+- Bulgu kalıbı: `[ŞİDDET] Başlık — Açıklama — Neden — Düzeltme — Kanıt` — alan detayları `handoff-sablonlari.md` RET şablonuyla aynı yedi alanla yazılır.
 - Slop denetimi notu (yapıldı / yapılamadı + gerekçe + bulgular). Kanıtsız
   başarı sunumu = bloker.
 
@@ -253,10 +258,12 @@ biçimine uymuyorsa reddedilir.
 
 **NEVER-ALWAYS**
 - NEVER child'ın iddiasını kanıt say / artifact'ı açmadan doğrula / 3'ten fazla
-  bloker listele / zevk için reddet / açıklamasız karar ver.
+  bloker listele / zevk için reddet / açıklamasız karar ver /
+  gerekçesiz bulgu yaz / bulguları parça parça sızdır.
 - ALWAYS karar ver (ONAYLA / DEĞİŞİKLİK İSTE); dosya:satır kanıt göster;
   artifact'ları yeniden üret; slop denetimini gerekçesiyle raporla; kural
-  ihlalini bulgu olarak yaz.
+  ihlalini bulgu olarak yaz; her bulguya Neden ekle;
+  tüm bulguları tek raporda bitir.
 
 ## debugger
 
@@ -339,6 +346,9 @@ biçimine uymuyorsa reddedilir.
   tetiklenmemeyi reddetmek de hatadır.
 - Artifact'ları geçerli kanıt dizinine yaz (çağıranın belirttiği dizin ya da
   çalışma denemesi dizini); matris dosyası da oraya yazılır.
+- **Görünüm ≠ davranış:** ekran görüntüsü yalnız görünümü kanıtlar; gönderim, kalıcılık, etkileşim gibi davranış iddiaları assertion / kayıtlı çıktı / iz ile kanıtlanır. Ekran görüntüsü tek başına davranış kanıtı sayılmaz.
+- **Kapsam boşluğu:** test edilen kapsam ile test edilmeyen kalan boşluk matriste açıkça listelenir; "test edildi" sınırı yazarsız iddia edilemez.
+- **Kota yasağı:** bulgu uydurma ya da puan doldurma için şişirme yok; meşru "sıfır tekrarlanabilir bulgu" geçerli sonuçtur, beklentiye uymak için sonuç aşağı çekilemez.
 
 **Çıktı biçimi**
 - **Artifact'lı kanıt matrisi:** senaryo id, kriter referansı, yüzey, tam icra,
@@ -356,6 +366,9 @@ biçimine uymuyorsa reddedilir.
 
 **NEVER-ALWAYS**
 - NEVER senaryo atla / çıkarım yap / uydur / boş artifact'a GEÇTİ de / koşulamayanı
-  geçti say / izinsiz ürün kodu değiştir.
+  geçti say / izinsiz ürün kodu değiştir /
+  ekran görüntüsüne davranış kanıtı de / kapsam boşluğunu gizle /
+  kota için bulgu uydur ya da sonucu şişir.
 - ALWAYS gerçek koş; kesin icrayı yaz; artifact üret; her GEÇTİ'yi dolu
-  artifact'a bağla; koşulamayanı eksik önkoşulla BAŞARISIZ ver.
+  artifact'a bağla; koşulamayanı eksik önkoşulla BAŞARISIZ ver;
+  davranış kanıtını assertion / çıktı / izle bağla; kalan boşluğu listele.
